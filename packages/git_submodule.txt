@@ -1,0 +1,34 @@
+In this packages folder you add git submodule in this library that aren't on pub.dev, 
+for example:
+
+1. Octavius Message Api (as a git submodule)
+
+2. Flutter Video Module (as a git submodule)
+
+
+Whats the different between a local library and a submodule?
+
+Submodules are connected to your git account and bitbucket, allowing you to update your library through git, 
+and allowing you to commit and push your new changes directly without going to the original library.
+
+How to add a new gitsubmodule? 
+
+There is a full examplation on how to add git submodule to your project on the drive:
+https://docs.google.com/document/d/1zL2vzeiss68wH52iOQ4xoj6I9q1e2V-VbNpiuIbDhB0
+
+
+Just like a local library you need to reference the library in your pubspec.yaml:
+    example_local_library:
+		path: ../packages/example_local_library
+
+
+You can also reference the library directly through git:
+    example_local_library:
+        git:
+            url: https://github.com/example_git_library.get (not a real library)
+            ref: branch_name
+            path: packages/example_git_library
+
+
+The drawback of this method is, is that you require internet connection for each build, 
+which doesn't let you code  in remote.
