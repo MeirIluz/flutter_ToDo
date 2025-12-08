@@ -52,24 +52,43 @@ class TodoTile extends StatelessWidget {
       ),
       subtitle: Row(
         children: [
-          PopupMenuButton<TodoPriority>(
-            initialValue: todo.priority,
-            onSelected: onChangePriority,
-            itemBuilder: (context) => const [
-              PopupMenuItem(value: TodoPriority.low, child: Text('Low')),
-              PopupMenuItem(value: TodoPriority.medium, child: Text('Medium')),
-              PopupMenuItem(value: TodoPriority.high, child: Text('High')),
-            ],
-            child: Chip(
+          if (todo.isDone)
+            Chip(
               label: Text(
                 _priorityText(todo.priority),
                 style: const TextStyle(color: Colors.white),
               ),
-              backgroundColor: _priorityColor(todo.priority),
+              backgroundColor: Colors.grey,
+            )
+          else
+            PopupMenuButton<TodoPriority>(
+              initialValue: todo.priority,
+              onSelected: onChangePriority,
+              itemBuilder: (context) => const [
+                PopupMenuItem(
+                  value: TodoPriority.low,
+                  child: Text('Low'),
+                ),
+                PopupMenuItem(
+                  value: TodoPriority.medium,
+                  child: Text('Medium'),
+                ),
+                PopupMenuItem(
+                  value: TodoPriority.high,
+                  child: Text('High'),
+                ),
+              ],
+              child: Chip(
+                label: Text(
+                  _priorityText(todo.priority),
+                  style: const TextStyle(color: Colors.white),
+                ),
+                backgroundColor: _priorityColor(todo.priority),
+              ),
             ),
-          ),
         ],
       ),
+
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

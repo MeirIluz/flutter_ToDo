@@ -104,16 +104,29 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
     emit(state.copyWith(todos: updatedList));
   }
 
-  void _onChangePriority(ChangePriority event, Emitter<TodoState> emit) {
-    final updatedList = state.todos.map((todo) {
-      if (todo.id == event.id) {
-        return todo.copyWith(priority: event.priority);
-      }
-      return todo;
-    }).toList();
-
-    emit(state.copyWith(todos: updatedList));
+void _onChangePriority(ChangePriority event, Emitter<TodoState> emit) {
+  final isDone = state.todos.any(
+    (t) => t.id == event.id && t.isDone,
+  );
+  if (isDone) {
+    return;
   }
+
+  final updatedList = state.todos.map((todo) {
+    if (todo.id == event.id) {
+      return todo.copyWith(priority: event.priority);
+    }
+    return todo;
+  }).toList();
+
+  emit(
+    state.copyWith(
+      todos: updatedList,
+      errorMessage: null,
+    ),
+  );
+}
+
 
   void _onClearCompleted(ClearCompleted event, Emitter<TodoState> emit) {
     final updatedList = state.todos.where((t) => !t.isDone).toList();
