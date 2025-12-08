@@ -9,6 +9,7 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
     on<AddTodo>(_onAddTodo);
     on<ToggleTodo>(_onToggleTodo);
     on<DeleteTodo>(_onDeleteTodo);
+    on<EditTodo>(_onEditTodo);
   }
 
   void _onAddTodo(AddTodo event, Emitter<TodoState> emit) {
@@ -35,6 +36,17 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
   void _onDeleteTodo(DeleteTodo event, Emitter<TodoState> emit) {
     final updatedList =
         state.todos.where((todo) => todo.id != event.id).toList();
+
+    emit(state.copyWith(todos: updatedList));
+  }
+
+  void _onEditTodo(EditTodo event, Emitter<TodoState> emit) {
+    final updatedList = state.todos.map((todo) {
+      if (todo.id == event.id) {
+        return todo.copyWith(title: event.newTitle);
+      }
+      return todo;
+    }).toList();
 
     emit(state.copyWith(todos: updatedList));
   }

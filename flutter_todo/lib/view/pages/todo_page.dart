@@ -10,6 +10,47 @@ import '../widgets/todo_tile.dart';
 class TodoPage extends StatelessWidget {
   const TodoPage({super.key});
 
+  void _showEditDialog(BuildContext context, String id, String currentTitle) {
+    final TextEditingController controller =
+        TextEditingController(text: currentTitle);
+
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: const Text('Edit Task'),
+          content: TextField(
+            controller: controller,
+            decoration: const InputDecoration(
+              labelText: 'Task Title',
+              border: OutlineInputBorder(),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(dialogContext).pop();
+              },
+              child: const Text('Cancel'),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                final newTitle = controller.text.trim();
+                if (newTitle.isNotEmpty) {
+                  context
+                      .read<TodoBloc>()
+                      .add(EditTodo(id: id, newTitle: newTitle));
+                }
+                Navigator.of(dialogContext).pop();
+              },
+              child: const Text('Save'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -47,6 +88,9 @@ class TodoPage extends StatelessWidget {
                         },
                         onDelete: () {
                           context.read<TodoBloc>().add(DeleteTodo(todo.id));
+                        },
+                        onEdit: () {
+                          _showEditDialog(context, todo.id, todo.title);
                         },
                       );
                     },

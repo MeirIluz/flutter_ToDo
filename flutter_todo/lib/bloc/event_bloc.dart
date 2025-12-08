@@ -14,3 +14,12 @@ class DeleteTodo extends TodoEvent {
   final String id;
   DeleteTodo(this.id);
 }
+
+class EditTodo extends TodoEvent {
+  final String id;
+  final String newTitle;
+  EditTodo({
+    required this.id,
+    required this.newTitle,
+  });
+}
