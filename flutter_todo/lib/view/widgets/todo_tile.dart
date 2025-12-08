@@ -25,8 +25,7 @@ class TodoTile extends StatelessWidget {
       case TodoPriority.medium:
         return Colors.orange;
       case TodoPriority.low:
-      default:
-        return Colors.green;
+      return Colors.green;
     }
   }
 
@@ -37,8 +36,7 @@ class TodoTile extends StatelessWidget {
       case TodoPriority.medium:
         return 'Medium';
       case TodoPriority.low:
-      default:
-        return 'Low';
+      return 'Low';
     }
   }
 

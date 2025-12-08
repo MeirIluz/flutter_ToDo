@@ -54,7 +54,26 @@ class TodoPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('My ToDo List'), centerTitle: true),
+      appBar: AppBar(
+      title: const Text('My ToDo List'),
+      centerTitle: true,
+      actions: [
+        IconButton(
+          tooltip: 'Sort',
+          icon: const Icon(Icons.sort),
+          onPressed: () {
+            context.read<TodoBloc>().add(SortTodos());
+          },
+        ),
+        IconButton(
+          tooltip: 'Clear completed',
+          icon: const Icon(Icons.cleaning_services_outlined),
+          onPressed: () {
+            context.read<TodoBloc>().add(ClearCompleted());
+          },
+        ),
+      ],
+    ),
       body: Padding(
         padding: const EdgeInsets.all(12.0),
         child: Column(
