@@ -13,10 +13,7 @@ class TodoPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('My ToDo List'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('My ToDo List'), centerTitle: true),
       body: Padding(
         padding: const EdgeInsets.all(12.0),
         child: Column(
@@ -33,7 +30,7 @@ class TodoPage extends StatelessWidget {
                   if (state.todos.isEmpty) {
                     return const Center(
                       child: Text(
-                        'No tasks yet. Add one!',
+                        'good job! no tasks for today ✅',
                         style: TextStyle(fontSize: 16),
                       ),
                     );
