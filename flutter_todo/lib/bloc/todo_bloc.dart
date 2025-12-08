@@ -13,6 +13,12 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
   }
 
   void _onAddTodo(AddTodo event, Emitter<TodoState> emit) {
+    if(state.todos.any((todo) => todo.title == event.title)) {
+    emit(state.copyWith(
+      errorMessage: "Task '${event.title}' already exists",
+    ));
+      return;
+    }
     final newTodo = Todo(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
       title: event.title,
@@ -41,6 +47,15 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
   }
 
   void _onEditTodo(EditTodo event, Emitter<TodoState> emit) {
+    
+    if (state.todos.any((t) =>
+      t.id != event.id &&
+      t.title.toLowerCase() == event.newTitle.toLowerCase())) {
+    emit(state.copyWith(
+      errorMessage: "Task '${event.newTitle}' already exists",
+    ));
+    return;
+  }
     final updatedList = state.todos.map((todo) {
       if (todo.id == event.id) {
         return todo.copyWith(title: event.newTitle);

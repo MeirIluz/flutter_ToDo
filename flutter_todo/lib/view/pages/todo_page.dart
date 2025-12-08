@@ -66,36 +66,55 @@ class TodoPage extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Expanded(
-              child: BlocBuilder<TodoBloc, TodoState>(
-                builder: (context, state) {
-                  if (state.todos.isEmpty) {
-                    return const Center(
-                      child: Text(
-                        'good job! no tasks for today ✅',
-                        style: TextStyle(fontSize: 16),
+              child: BlocListener<TodoBloc, TodoState>(
+                listener: (context, state) {
+                  if (state.errorMessage != null) {
+                    showDialog(
+                      context: context,
+                      builder: (_) => AlertDialog(
+                        title: const Text("Duplicate Task"),
+                        content: Text(state.errorMessage!),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(context),
+                            child: const Text("OK"),
+                          )
+                        ],
                       ),
                     );
                   }
-
-                  return ListView.builder(
-                    itemCount: state.todos.length,
-                    itemBuilder: (context, index) {
-                      final todo = state.todos[index];
-                      return TodoTile(
-                        todo: todo,
-                        onToggle: () {
-                          context.read<TodoBloc>().add(ToggleTodo(todo.id));
-                        },
-                        onDelete: () {
-                          context.read<TodoBloc>().add(DeleteTodo(todo.id));
-                        },
-                        onEdit: () {
-                          _showEditDialog(context, todo.id, todo.title);
-                        },
-                      );
-                    },
-                  );
                 },
+                child: BlocBuilder<TodoBloc, TodoState>(
+                  builder: (context, state) {
+                    if (state.todos.isEmpty) {
+                      return const Center(
+                        child: Text(
+                          'good job! no tasks for today ✅',
+                          style: TextStyle(fontSize: 16),
+                        ),
+                      );
+                    }
+
+                    return ListView.builder(
+                      itemCount: state.todos.length,
+                      itemBuilder: (context, index) {
+                        final todo = state.todos[index];
+                        return TodoTile(
+                          todo: todo,
+                          onToggle: () {
+                            context.read<TodoBloc>().add(ToggleTodo(todo.id));
+                          },
+                          onDelete: () {
+                            context.read<TodoBloc>().add(DeleteTodo(todo.id));
+                          },
+                          onEdit: () {
+                            _showEditDialog(context, todo.id, todo.title);
+                          },
+                        );
+                      },
+                    );
+                  },
+                ),
               ),
             ),
           ],
