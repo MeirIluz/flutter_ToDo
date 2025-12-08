@@ -10,6 +10,7 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
     on<ToggleTodo>(_onToggleTodo);
     on<DeleteTodo>(_onDeleteTodo);
     on<EditTodo>(_onEditTodo);
+    on<ChangePriority>(_onChangePriority);
   }
 
   void _onAddTodo(AddTodo event, Emitter<TodoState> emit) {
@@ -47,7 +48,7 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
   }
 
   void _onEditTodo(EditTodo event, Emitter<TodoState> emit) {
-    
+
     if (state.todos.any((t) =>
       t.id != event.id &&
       t.title.toLowerCase() == event.newTitle.toLowerCase())) {
@@ -59,6 +60,17 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
     final updatedList = state.todos.map((todo) {
       if (todo.id == event.id) {
         return todo.copyWith(title: event.newTitle);
+      }
+      return todo;
+    }).toList();
+
+    emit(state.copyWith(todos: updatedList));
+  }
+
+  void _onChangePriority(ChangePriority event, Emitter<TodoState> emit) {
+    final updatedList = state.todos.map((todo) {
+      if (todo.id == event.id) {
+        return todo.copyWith(priority: event.priority);
       }
       return todo;
     }).toList();

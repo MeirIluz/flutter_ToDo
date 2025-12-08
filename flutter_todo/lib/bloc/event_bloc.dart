@@ -1,3 +1,5 @@
+import 'package:flutter_todo/domain/model/data_classes/todo.dart';
+
 abstract class TodoEvent {}
 
 class AddTodo extends TodoEvent {
@@ -21,5 +23,15 @@ class EditTodo extends TodoEvent {
   EditTodo({
     required this.id,
     required this.newTitle,
+  });
+}
+
+class ChangePriority extends TodoEvent {
+  final String id;
+  final TodoPriority priority;
+
+  ChangePriority({
+    required this.id,
+    required this.priority,
   });
 }

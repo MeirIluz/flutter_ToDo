@@ -110,6 +110,14 @@ class TodoPage extends StatelessWidget {
                           onEdit: () {
                             _showEditDialog(context, todo.id, todo.title);
                           },
+                          onChangePriority: (newPriority) {
+                            context.read<TodoBloc>().add(
+                                  ChangePriority(
+                                    id: todo.id,
+                                    priority: newPriority,
+                                  ),
+                                );
+                          },
                         );
                       },
                     );
