@@ -91,7 +91,7 @@ class TodoPage extends StatelessWidget {
                     showDialog(
                       context: context,
                       builder: (_) => AlertDialog(
-                        title: const Text("Duplicate Task"),
+                        title: const Text("Operation Failed"),
                         content: Text(state.errorMessage!),
                         actions: [
                           TextButton(

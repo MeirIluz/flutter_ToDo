@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_todo/domain/model/data_classes/todo.dart';
 
@@ -92,7 +93,10 @@ class TodoTile extends StatelessWidget {
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          IconButton(icon: const Icon(Icons.edit), onPressed: onEdit),
+        if (todo.isDone)
+            IconButton(icon: const Icon(Icons.edit), onPressed: null,)
+          else
+            IconButton(icon: const Icon(Icons.edit), onPressed: onEdit),
           IconButton(
             icon: const Icon(Icons.delete, color: Colors.red),
             onPressed: onDelete,

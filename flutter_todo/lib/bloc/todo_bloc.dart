@@ -15,38 +15,38 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
   }
 
   List<Todo> _sorted(List<Todo> list) {
-  final copy = List<Todo>.from(list);
+    final copy = List<Todo>.from(list);
 
-  int priorityValue(TodoPriority p) {
-    switch (p) {
-      case TodoPriority.high:
-        return 0;
-      case TodoPriority.medium:
-        return 1;
-      case TodoPriority.low:
-      return 2;
+    int priorityValue(TodoPriority p) {
+      switch (p) {
+        case TodoPriority.high:
+          return 0;
+        case TodoPriority.medium:
+          return 1;
+        case TodoPriority.low:
+          return 2;
+      }
     }
+
+    copy.sort((a, b) {
+      // 1. incomplete before complete
+      if (a.isDone != b.isDone) {
+        return a.isDone ? 1 : -1;
+      }
+
+      // 2. higher priority first
+      final pa = priorityValue(a.priority);
+      final pb = priorityValue(b.priority);
+      if (pa != pb) {
+        return pa - pb;
+      }
+
+      // 3. alphabetical by title
+      return a.title.toLowerCase().compareTo(b.title.toLowerCase());
+    });
+
+    return copy;
   }
-
-  copy.sort((a, b) {
-    // 1. incomplete before complete
-    if (a.isDone != b.isDone) {
-      return a.isDone ? 1 : -1;
-    }
-
-    // 2. higher priority first
-    final pa = priorityValue(a.priority);
-    final pb = priorityValue(b.priority);
-    if (pa != pb) {
-      return pa - pb;
-    }
-
-    // 3. alphabetical by title
-    return a.title.toLowerCase().compareTo(b.title.toLowerCase());
-  });
-
-  return copy;
-}
 
   void _onAddTodo(AddTodo event, Emitter<TodoState> emit) {
     if (state.todos.any((todo) => todo.title == event.title)) {
@@ -84,6 +84,10 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
   }
 
   void _onEditTodo(EditTodo event, Emitter<TodoState> emit) {
+    final isDone = state.todos.any((t) => t.id == event.id && t.isDone);
+    if (isDone) {
+      return;
+    }
     if (state.todos.any(
       (t) =>
           t.id != event.id &&
@@ -95,38 +99,30 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
       return;
     }
     final updatedList = state.todos.map((todo) {
-      if (todo.id == event.id) {
-        return todo.copyWith(title: event.newTitle);
-      }
+    if (todo.id == event.id) {
+      return todo.copyWith(title: event.newTitle);
+    }
       return todo;
     }).toList();
 
     emit(state.copyWith(todos: updatedList));
   }
 
-void _onChangePriority(ChangePriority event, Emitter<TodoState> emit) {
-  final isDone = state.todos.any(
-    (t) => t.id == event.id && t.isDone,
-  );
-  if (isDone) {
-    return;
-  }
-
-  final updatedList = state.todos.map((todo) {
-    if (todo.id == event.id) {
-      return todo.copyWith(priority: event.priority);
+  void _onChangePriority(ChangePriority event, Emitter<TodoState> emit) {
+    final isDone = state.todos.any((t) => t.id == event.id && t.isDone);
+    if (isDone) {
+      return;
     }
-    return todo;
-  }).toList();
 
-  emit(
-    state.copyWith(
-      todos: updatedList,
-      errorMessage: null,
-    ),
-  );
-}
+    final updatedList = state.todos.map((todo) {
+      if (todo.id == event.id) {
+        return todo.copyWith(priority: event.priority);
+      }
+      return todo;
+    }).toList();
 
+    emit(state.copyWith(todos: updatedList, errorMessage: null));
+  }
 
   void _onClearCompleted(ClearCompleted event, Emitter<TodoState> emit) {
     final updatedList = state.todos.where((t) => !t.isDone).toList();
